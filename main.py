@@ -187,7 +187,6 @@ def main(page: ft.Page):
         page.snack_bar = ft.SnackBar(ft.Text(msg), open=True)
         page.update()
 
-    # Tables
     clientes_table = ft.DataTable(
         columns=[ft.DataColumn(ft.Text("Nome")), ft.DataColumn(ft.Text("Telefone")), ft.DataColumn(ft.Text("Email"))],
         rows=[],
@@ -247,7 +246,6 @@ def main(page: ft.Page):
         ]
         page.update()
 
-    # Dropdown options compatibility
     def mk_opts(vals):
         if hasattr(ft, "dropdown") and hasattr(ft.dropdown, "Option"):
             return [ft.dropdown.Option(v) for v in vals]
@@ -257,8 +255,6 @@ def main(page: ft.Page):
             return [ft.Option(v) for v in vals]
         return []
 
-    # -------- Views
-    # Clientes
     tf_nome = ft.TextField(label="Nome", expand=True)
     tf_telefone = ft.TextField(label="Telefone", expand=True)
     tf_email = ft.TextField(label="Email", expand=True)
@@ -292,7 +288,6 @@ def main(page: ft.Page):
         spacing=12,
     )
 
-    # Quartos
     tf_n_quarto = ft.TextField(label="Nº do quarto", width=170)
     tf_t_quarto = ft.TextField(label="Tipo", expand=True)
     tf_p_diaria = ft.TextField(label="Diária (ex: 150)", width=220)
@@ -366,7 +361,6 @@ def main(page: ft.Page):
         spacing=12,
     )
 
-    # Reservas
     tf_email_res = ft.TextField(label="Email do cliente", expand=True)
     tf_quarto_res = ft.TextField(label="Nº do quarto", width=190)
     tf_checkin = ft.TextField(label="Check-in (YYYY-MM-DD)", width=240)
@@ -418,7 +412,6 @@ def main(page: ft.Page):
         spacing=12,
     )
 
-    # -------- Navegação sem Tabs
     content_area = ft.Container(padding=16, expand=True)
     current = {"key": "clientes"}
 
@@ -451,6 +444,5 @@ def main(page: ft.Page):
     page.add(top_bar, content_area)
     set_view("clientes")
     refresh_all()
-
 
 ft.app(target=main)
